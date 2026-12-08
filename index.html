@@ -343,13 +343,14 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 
 <script>
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzunmVq8xxNgEd-Nur5lQdrC3fFyiGscjBgI6rgaxWpIpt-HV_IAnbGCwYIdM0Jj1YhTg/exec';
-let currentUser=null,screenStack=[],selectedStaffId=null,selectedStaffName=null,branchGiveMode='give',allTxData=[],currentEditTxId=null;
+let currentUser=null,currentToken=null,screenStack=[],selectedStaffId=null,selectedStaffName=null,branchGiveMode='give',allTxData=[],currentEditTxId=null;
 
 window.addEventListener('load',()=>{
   setTimeout(()=>{
     document.getElementById('splash').style.display='none';
     const s=localStorage.getItem('pc_user');
-    if(s){currentUser=JSON.parse(s);initApp();}
+    const t=localStorage.getItem('pc_token');
+    if(s&&t){currentUser=JSON.parse(s);currentToken=t;initApp();}
     else document.getElementById('login-screen').style.display='flex';
   },1400);
 });
@@ -357,10 +358,12 @@ window.addEventListener('load',()=>{
 async function api(action,data={}){
   showLoading(true);
   try{
-    const p=new URLSearchParams({action,...data});
+    const p=new URLSearchParams({action,token:currentToken||'',...data});
     const r=await fetch(`${SCRIPT_URL}?${p}`);
     const j=await r.json();
-    showLoading(false);return j;
+    showLoading(false);
+    if(j.success===false&&j.error==='Session expired. Please log in again.'){doLogout();toast('Session expired, please log in again','error');}
+    return j;
   }catch(e){showLoading(false);toast('Connection error','error');return{success:false};}
 }
 
@@ -369,7 +372,7 @@ async function doLogin(){
   const password=document.getElementById('login-password').value;
   if(!email||!password){toast('Enter email and password','error');return;}
   const res=await api('login',{email,password});
-  if(res.success){currentUser=res.user;localStorage.setItem('pc_user',JSON.stringify(currentUser));document.getElementById('login-screen').style.display='none';initApp();}
+  if(res.success){currentUser=res.user;currentToken=res.token;localStorage.setItem('pc_user',JSON.stringify(currentUser));localStorage.setItem('pc_token',currentToken);document.getElementById('login-screen').style.display='none';initApp();}
   else toast(res.error||'Login failed','error');
 }
 function openForgotModal(){
@@ -401,7 +404,7 @@ async function submitForgotReset(){
   if(res.success){toast('Password updated! Please sign in ✓');closeForgotModal();}
   else toast(res.error||'Failed to reset password','error');
 }
-function doLogout(){localStorage.removeItem('pc_user');currentUser=null;screenStack=[];document.getElementById('app').style.display='none';document.getElementById('login-screen').style.display='flex';document.getElementById('login-email').value='';document.getElementById('login-password').value='';}
+function doLogout(){localStorage.removeItem('pc_user');localStorage.removeItem('pc_token');currentUser=null;currentToken=null;screenStack=[];document.getElementById('app').style.display='none';document.getElementById('login-screen').style.display='flex';document.getElementById('login-email').value='';document.getElementById('login-password').value='';}
 
 function initApp(){
   document.getElementById('app').style.display='flex';
