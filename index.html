@@ -56,6 +56,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .xbtn{background:none;border:1.5px solid var(--border);color:var(--muted);border-radius:8px;padding:5px 10px;font-size:.78rem;cursor:pointer;font-family:'DM Sans',sans-serif}
 .screen{display:none;flex-direction:column;flex:1;padding:20px;animation:fi .2s ease}
 .screen.active{display:flex}
+.app-footer{text-align:center;font-size:.72rem;color:var(--muted);padding:16px 12px 22px;line-height:1.7}
+.app-footer a{color:var(--accent);text-decoration:none;font-weight:600}
 @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .hg{margin-bottom:20px}
 .hg h1{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800}
@@ -190,6 +192,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
     <div style="text-align:center;margin-top:12px;"><a href="#" onclick="openForgotModal();return false;" style="font-size:.8rem;color:var(--accent);text-decoration:underline;">Forgot password?</a></div>
   </div>
   <div class="ct"></div>
+  <div class="app-footer" style="color:rgba(255,255,255,.75)">Powered by <a href="https://anyapps.in" target="_blank" style="color:#fff">AnyApps</a> · <a href="/privacy.html" style="color:#fff">Privacy Policy</a> · Support: <a href="mailto:info.anyapps@gmail.com" style="color:#fff">info.anyapps@gmail.com</a></div>
 </div>
 
 <div id="app">
@@ -339,6 +342,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
   </div>
 
   <div class="screen" id="screen-staff-summary"><div class="sr2" id="staff-summary-stats"></div><div class="st">Last 10 Transactions</div><div id="staff-summary-txs"></div></div>
+  <div class="app-footer">Powered by <a href="https://anyapps.in" target="_blank">AnyApps</a> · <a href="/privacy.html">Privacy Policy</a> · Support: <a href="mailto:info.anyapps@gmail.com">info.anyapps@gmail.com</a></div>
 </div>
 
 <script>
