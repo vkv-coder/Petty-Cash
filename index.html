@@ -119,7 +119,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .mt{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:20px}
 .ma{display:flex;gap:10px;margin-top:16px}
 .ma .btn{flex:1}
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);border-radius:30px;padding:12px 24px;font-size:.88rem;font-weight:500;z-index:9999;color:#fff;transition:transform .3s ease;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);border-radius:16px;padding:12px 24px;font-size:.88rem;font-weight:500;z-index:9999;color:#fff;transition:transform .3s ease;max-width:88vw;white-space:normal;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.2);cursor:pointer}
 #toast.show{transform:translateX(-50%) translateY(0)}
 #toast.success{background:var(--green)}
 #toast.error{background:var(--red)}
@@ -435,7 +435,8 @@ function goBack(){if(screenStack.length<=1)return;screenStack.pop();const p=scre
 function fmt(n){return'₹'+Number(n||0).toLocaleString('en-IN');}
 function today(){return new Date().toISOString().split('T')[0];}
 function firstOfMonth(){const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-01`;}
-function toast(msg,type='success'){const t=document.getElementById('toast');t.textContent=msg;t.className='show '+type;setTimeout(()=>t.className='',2500);}
+let _toastTimer=null;
+function toast(msg,type='success'){const t=document.getElementById('toast');t.textContent=msg;t.className='show '+type;t.onclick=()=>{t.className='';if(_toastTimer)clearTimeout(_toastTimer);};if(_toastTimer)clearTimeout(_toastTimer);_toastTimer=setTimeout(()=>t.className='',type==='error'?9000:2500);}
 function showLoading(v){document.getElementById('loading').className=v?'show':'';}
 function toggleNotesField(role){const s=document.getElementById(role+'-expense-category').value;document.getElementById(role+'-notes-field').style.display=s==='Other'?'block':'none';if(s!=='Other')document.getElementById(role+'-expense-notes').value='';}
 
